@@ -1,0 +1,27 @@
+body {
+    font-family: system-ui, sans-serif;
+    margin: 2rem;
+}
+
+#card {
+    border: 2px dashed #888;
+    border-radius: 8px;
+    padding: 2rem 3rem;
+    display: inline-block;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+#card:hover { 
+    background-color: silver; 
+}
+
+#card.dragover {
+    background-color: cornflowerblue;
+}
+
+pre { 
+    margin-top: 1.5rem; 
+    white-space: pre-wrap; 
+}
+
