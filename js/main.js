@@ -10,9 +10,13 @@ async function handleFile(file) {
         if (name.endsWith('.txt')) {
             text = await readTextFile(file);
         } else if (name.endsWith('.zip')) {
-            text = await readTxtFromZip(file);
+            try {
+                text = await readTxtFromZip(file);
+            } catch (error) {
+                throw new Error(`Not a WhatsApp chat!`)
+            }
         } else {
-            throw new Error("Choose a valid chat!")
+            throw new Error(`Not a WhatsApp chat!`)
         }
 
         const chat = parseChat(text)
