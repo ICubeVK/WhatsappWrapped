@@ -8,9 +8,14 @@
 </head>
 <body>
     <!-- invisible native picker -->
-    <input id="picker" type="file" accept=".txt,.zip" style="display:none" />
-    <!-- pretty clickable area -->
-    <div id="card">📄  Drop or click to pick a <b>.txt</b> or <b>.zip</b> file</div>
+    <input id="picker" type="file" accept=".txt,.zip" style="display:none">
+    <pre id="error_card"></pre>
+    <div id="load">
+        <!-- pretty clickable area -->
+        <div id="load_card">
+            📄  Drop or click to pick a <b>.txt</b> or <b>.zip</b> WhatsApp chat
+        </div>
+    </div>
 
     <pre id="output"></pre>
 

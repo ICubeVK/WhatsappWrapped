@@ -3,24 +3,45 @@ body {
     margin: 2rem;
 }
 
-#card {
-    border: 2px dashed #888;
-    border-radius: 8px;
-    padding: 2rem 3rem;
-    display: inline-block;
-    cursor: pointer;
-    transition: background .2s;
+#error_card {
+    width: 100%;
+    background-color: tomato;
+    border-radius: 0.5rem;
+
+    color: whitesmoke;
+    font-size: large;
+    text-align: center;
+
+    transition: all 0.5s ease-out;
 }
 
-#card:hover { 
-    background-color: silver; 
+#load {
+    width: 100%;
+    #load_card {
+        cursor: pointer;
+
+        padding: 2rem 3rem;
+
+        border: 2px dashed #888;
+        border-radius: 8px;
+
+        text-align: center;
+        
+        transition: height .2s;
+    }
+
+    #load_card:hover { 
+        background-color: silver; 
+    }
+
+    #load_card.dragover {
+        background-color: cornflowerblue;
+    }
 }
 
-#card.dragover {
-    background-color: cornflowerblue;
-}
+pre {
+    width: 100%;
 
-pre { 
     margin-top: 1.5rem; 
     white-space: pre-wrap; 
 }

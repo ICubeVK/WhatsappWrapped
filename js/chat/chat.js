@@ -11,7 +11,7 @@ export default class Chat {
         if (last) {
             last.appendText(text);
         } else {
-            throw new Error(`Previous message doesn't exist!`)
+            throw new Error(`Previous message doesn't exist! (raw: ${text})`)
         }
     }
     toJSON() {
