@@ -1,5 +1,6 @@
 import { DOM } from './shared/utils.js';
 import { readTextFile, readTxtFromZip } from './drag/dragarea.js';
+import { parseChat } from './chat/parse.js';
 
 async function handleFile(file) {
     let text;
@@ -8,8 +9,8 @@ async function handleFile(file) {
     } else {
         text = await readTxtFromZip(file);
     }
-    DOM("#output").textContent = text
-    /* TODO: Add the logic to parse messages */
+    const chat = parseChat(text)
+    DOM("#output").textContent = chat.toJSON();
     /* TODO: Add the logic to show statistics */
 }
 
