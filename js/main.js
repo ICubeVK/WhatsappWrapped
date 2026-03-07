@@ -1,19 +1,23 @@
-import { DOM } from './shared/utils.js';
+import { DOM, cleanupDOM } from './shared/utils.js';
 import { readTextFile, readTxtFromZip } from './drag/dragarea.js';
 import { parseChat } from './chat/parse.js';
 
 async function handleFile(file) {
     cleanupDOM()
     try {
-    let text;
-    if (file.name.toLowerCase().endsWith('.txt')) {
-        text = await readTextFile(file);
-    } else {
-        text = await readTxtFromZip(file);
-    }
-    const chat = parseChat(text)
-    DOM("#output").textContent = chat.toJSON();
-    /* TODO: Add the logic to show statistics */
+        let text;
+        let name = file.name.toLowerCase()
+        if (name.endsWith('.txt')) {
+            text = await readTextFile(file);
+        } else if (name.endsWith('.zip')) {
+            text = await readTxtFromZip(file);
+        } else {
+            throw new Error("Choose a valid chat!")
+        }
+
+        const chat = parseChat(text)
+        DOM("#output").textContent = chat.toJSON();
+        /* TODO: Add the logic to show statistics */
     } catch (error) {
         DOM("#error_card").textContent = error.message;
     }

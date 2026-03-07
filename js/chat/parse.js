@@ -1,15 +1,16 @@
 import { Message, MessageType, EDITED_SUFFIX } from "./message.js";
 import Chat from "./chat.js";
 
-const MESSAGE_RE = /^(?<day>\d{2})\/(?<month>\d{2})\/(?<year>\d{2}),\s(?<hour>\d{2}):(?<minute>\d{2})\s-\s(?:(?<sender>.*?):\s)?(?<text>.*)$/s;
+const ANDROID_MESSAGE_RE = /^(?<day>\d{2})\/(?<month>\d{2})\/(?<year>\d{2}),\s(?<hour>\d{2}):(?<minute>\d{2})\s-\s(?:(?<sender>.*?):\s)?(?<text>.*)$/s;
+const IOS_MESSAGE_RE = /^\[(?<day>\d{2})\.(?<month>\d{2})\.(?<year>\d{4}),\s(?<hour>\d{2}):(?<minute>\d{2}):(?<second>\d{2})\]\s(?:(?<sender>.*?):\s)?(?<text>.*)$/;
 
-export function parseMessage(raw) {
-    const m = MESSAGE_RE.exec(raw.trim());
-    if (!m) {
+export function parseMessage(raw, pattern) {
+    const rawMatch = pattern.exec(raw.trim());
+    if (!rawMatch) {
         throw new Error(`unrecognised message format: ${raw}`);
     }
 
-    const g = m.groups;
+    const g = rawMatch.groups;
     const dateAndTime = new Date(
         2000 + Number(g.year),
         Number(g.month) - 1, // JS months are 0-based
@@ -58,15 +59,27 @@ export function parseMessage(raw) {
 export function parseChat(fileContent) {
     const chat = new Chat();
     const lines = fileContent.split(/\r?\n/);
+    const MFL = RE => RE.test(lines[0].trim())
+    
+    /* Check if it's a valid chat and choose the regex pattern */
+    let message_re;
+    if (MFL(ANDROID_MESSAGE_RE)) {
+        message_re = ANDROID_MESSAGE_RE;
+    }
+    else if (MFL(IOS_MESSAGE_RE)) {
+        message_re = IOS_MESSAGE_RE
+    } else {
+        throw new Error(`Not a WhatsApp chat!`)
+    }
 
-    for (const line of lines) {
-        const trimmed = line.trim();
-        if (MESSAGE_RE.test(trimmed)) {
-            chat.add(parseMessage(line));
+    /* Parse using the pattern */
+    lines.forEach(line => {
+        if (message_re.test(line.trim())) {
+            chat.add(parseMessage(line, message_re));
         } else {
             chat.appendToLast(line);
         }
-    }
+    });
 
     return chat;
 }

@@ -52,7 +52,7 @@ export class Message {
         // If text starts with the edited prefix, mark edited and remove the prefix.
         if (this.text.endsWith(EDITED_SUFFIX)) {
             this.is_edited = true;
-            this.text = this.text.slice(0, this.text.length - EDITED_SUFFIX.length);
+            this.text = this.text.slice(0, -EDITED_SUFFIX.length);
         }
     }
 }
