@@ -39,6 +39,7 @@ export function parseMessage(raw, pattern) {
     } else if (text === 'Hai eliminato questo messaggio.'
         || text === "Questo messaggio è stato eliminato.") {
         message_type = MessageType.DELETED;
+        isEdited = true; // if deleted, it's obviusly edited
     } else if (text.startsWith('SONDAGGIO:')) {
         message_type = MessageType.POLL;
     } else if (text.startsWith('EVENTO:')) {
