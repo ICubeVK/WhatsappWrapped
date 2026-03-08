@@ -27,15 +27,29 @@ export function parseMessage(raw, pattern) {
     if (sender === '$system$') {
         message_type = MessageType.SYSTEM;
     } else if (text === 'null') {
-        message_type = MessageType.SINGLE_VIEW_TEXT;
-    } else if (text === '<Il messaggio vocale visualizzabile una volta è stato omesso>') {
-        message_type = MessageType.SINGLE_VIEW_VOICE;
-    } else if (text === 'In attesa del messaggio') {
+        message_type = MessageType.SINGLE_VIEW_IMAGE;
+    } 
+    else if (text === 'In attesa del messaggio') {
         message_type = MessageType.ERROR;
     } else if (text.startsWith("<") && text.endsWith(">")) {
-        message_type = MessageType.MEDIA;
-    } else if (text === '<Video note omitted>') {
-        message_type = MessageType.VIDEO_NOTE;
+        if (text === '<Il messaggio vocale visualizzabile una volta è stato omesso>')
+            message_type = MessageType.SINGLE_VIEW_VOICE;
+        else if (text === '<Video note omitted>')
+            message_type = MessageType.VIDEO_NOTE;
+
+        // When exported with media
+        else if (text.includes("STICKER")) 
+            message_type = MessageType.STICKER;
+        else if (text.includes("PHOTO")) 
+            message_type = MessageType.PHOTO;
+        else if (text.includes("AUDIO")) 
+            message_type = MessageType.VOICE_NOTE;
+        else if (text.includes("VIDEO")) 
+            message_type = MessageType.VIDEO;
+
+        // If not exported with media but is media
+        else
+            message_type = MessageType.MEDIA;
     } else if (text === 'Hai eliminato questo messaggio.'
         || text === "Questo messaggio è stato eliminato.") {
         message_type = MessageType.DELETED;

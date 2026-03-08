@@ -24,7 +24,6 @@ export default class Chat {
      * @returns {Chat}
      */
     filter(message_types = null, users = null) {
-        
         let layer1, layer2;
 
         // By messageType
