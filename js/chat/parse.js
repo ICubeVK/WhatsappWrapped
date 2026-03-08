@@ -59,7 +59,7 @@ export function parseMessage(raw, pattern) {
     } else if (text.startsWith('EVENTO:')) {
         message_type = MessageType.EVENT;
     } else {
-        message_type = MessageType.TEXT_FALLBACK;
+        message_type = MessageType.TEXT;
     }
 
     if (text.endsWith(EDITED_SUFFIX)) {

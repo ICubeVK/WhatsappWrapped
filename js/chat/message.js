@@ -1,5 +1,5 @@
 export const MessageType = Object.freeze({
-    TEXT_FALLBACK: "TEXT_FALLBACK",
+    TEXT: "TEXT",
     SYSTEM: "SYSTEM",
     SINGLE_VIEW_IMAGE: "SINGLE_VIEW_IMAGE",
     SINGLE_VIEW_VOICE: "SINGLE_VIEW_VOICE",
