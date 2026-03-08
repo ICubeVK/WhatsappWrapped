@@ -17,41 +17,59 @@ export default class Chat {
     toJSON() {
         return JSON.stringify(this.messages.map(m => m.export()));
     }
-    /**
-     * Filters messages in this chat by user or type.
-     * @param {Array} message_types - Can be null to not filter by them
-     * @param {Array} users         - Can be null to not filter by them
-     * @returns {Chat}
-     */
-    filter(message_types = null, users = null) {
-        let layer1, layer2;
+    filterByUser(users) {
+        if (!(Array.isArray(users))) 
+            throw new Error("Users should be an array!")
 
-        // By messageType
-        if (Array.isArray(message_types)) {
-            layer1 = new Chat()
-            message_types.forEach(mType => {
-                this.messages.forEach(message => {
-                    if (message.type === mType)
-                        layer1.add(message)
-                });
-            })
-        } else {
-            layer1 = this.copy()
+        let filtered = new Chat()
+        users.forEach(user => {
+            this.messages.forEach(msg => {
+                if (msg.user === user)
+                    filtered.add(msg)
+            });
+        })
+        return filtered
+    }
+    filterByType(message_types) {
+        if (!(Array.isArray(message_types))) 
+            throw new Error("message_types should be an array!")
+
+        let filtered = new Chat()
+        message_types.forEach(type => {
+            this.messages.forEach(msg => {
+                if (msg.type === type)
+                    filtered.add(msg)
+            });
+        })
+        return filtered
+    }
+    filterByEdited(is_edited = true) {
+        if (typeof is_edited !== 'boolean') 
+            throw new Error("is_edited should be a boolean!")
+
+        return new Chat(
+            this.messages.filter(msg =>
+                msg.is_edited === is_edited
+            )
+        )
+    }
+    filterByDate(startDate, endDate) {
+        if (!(startDate instanceof Date && endDate instanceof Date)) {
+            throw new Error("startDate and endDate should be Date instances");
+        }
+        if (isNaN(startDate.getTime()) || isNaN(endDate.getTime())) {
+            throw new Error("startDate or endDate is an invalid Date");
         }
 
-        // By user
-        if (users instanceof Array) {
-            layer2 = new Chat()
-            users.forEach(user => {
-                layer1.messages.forEach(message => {
-                    if (message.user === user)
-                        layer2.add(message)
-                });
-            })
-        } else {
-            layer2 = layer1.copy()
-        }
-        return layer2
+        const [from, to] = startDate <= endDate
+            ? [startDate, endDate]
+            : [endDate, startDate];
+
+        return new Chat(
+            this.messages.filter(msg => 
+                from <= msg.datetime && msg.datetime <= to
+            )
+        );
     }
     copy() {
         return new Chat(this.messages)
