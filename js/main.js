@@ -19,6 +19,9 @@ async function handleFile(file) {
             throw new Error(`Not a WhatsApp chat!`)
         }
 
+        /* Remove invisible U+200E characters */
+        text = text.replace(/\u200E/g, '')
+
         const chat = parseChat(text)
         DOM("#output").textContent = chat.toJSON();
         /* TODO: Add the logic to show statistics */
