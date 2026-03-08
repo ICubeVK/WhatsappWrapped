@@ -1,8 +1,8 @@
 import { Message, MessageType, EDITED_SUFFIX } from "./message.js";
 import Chat from "./chat.js";
 
-const ANDROID_MESSAGE_RE = /^(?<day>\d{2})\/(?<month>\d{2})\/(?<year>\d{2}),\s(?<hour>\d{2}):(?<minute>\d{2})\s-\s(?:(?<sender>.*?):\s)?(?<text>.*)$/s;
-const IOS_MESSAGE_RE = /^\[(?<day>\d{2})\.(?<month>\d{2})\.(?<year>\d{4}),\s(?<hour>\d{2}):(?<minute>\d{2}):(?<second>\d{2})\]\s(?:(?<sender>.*?):\s)?(?<text>.*)$/;
+const ANDROID_MESSAGE_RE = /^(?<day>\d{2})\/(?<month>\d{2})\/(?<year>\d{2}),\s(?<hour>\d{2}):(?<minute>\d{2})\s-\s(?:(?<sender>.*?):\s)?(?:(?<text>.*))?$/s;
+const IOS_MESSAGE_RE = /^\[(?<day>\d{2})\.(?<month>\d{2})\.\d\d(?<year>\d{2}),\s(?<hour>\d{2}):(?<minute>\d{2}):(?<second>\d{2})\]\s(?<sender>.*?):\s(?:(?<text>.*))?$/;
 
 export function parseMessage(raw, pattern) {
     const rawMatch = pattern.exec(raw.trim());
