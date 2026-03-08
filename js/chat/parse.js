@@ -32,7 +32,7 @@ export function parseMessage(raw, pattern) {
         message_type = MessageType.SINGLE_VIEW_VOICE;
     } else if (text === 'In attesa del messaggio') {
         message_type = MessageType.ERROR;
-    } else if (text === '<Media omessi>') {
+    } else if (text.startsWith("<") && text.endsWith(">")) {
         message_type = MessageType.MEDIA;
     } else if (text === '<Video note omitted>') {
         message_type = MessageType.VIDEO_NOTE;
