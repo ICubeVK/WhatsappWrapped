@@ -39,10 +39,19 @@ body {
     }
 }
 
-pre {
-    width: 100%;
+#data {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 50vh;
 
-    margin-top: 1.5rem; 
-    white-space: pre-wrap; 
+    #chart {
+        width: 100%;
+        height: 100%;
+    }
+
+    #output {
+        margin: 0;
+        padding: 1rem; 
+        white-space: pre-wrap; 
+    }
 }
-

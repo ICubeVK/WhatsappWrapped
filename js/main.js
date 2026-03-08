@@ -1,6 +1,8 @@
-import { DOM, cleanupDOM } from './shared/utils.js';
+import { DOM, cleanupDOM, randomPalette } from './shared/utils.js';
 import { readTextFile, readTxtFromZip } from './drag/dragarea.js';
 import { parseChat } from './chat/parse.js';
+import { MessageType } from './chat/message.js';
+import makePieChart from './chart/chart.js';
 
 async function handleFile(file) {
     cleanupDOM()
@@ -23,8 +25,42 @@ async function handleFile(file) {
         text = text.replace(/\u200E/g, '')
 
         const chat = parseChat(text)
-        DOM("#output").textContent = chat.toJSON();
-        /* TODO: Add the logic to show statistics */
+        DOM("#output").textContent = `
+Total messages: ${chat.messages.length}
+Text messages: ${chat.filterByType([MessageType.TEXT]).messages.length}
+System messages: ${chat.filterByType([MessageType.SYSTEM]).messages.length}
+Single view image messages: ${chat.filterByType([MessageType.SINGLE_VIEW_IMAGE]).messages.length}
+Single view voice messages: ${chat.filterByType([MessageType.SINGLE_VIEW_VOICE]).messages.length}
+Media messages: ${chat.filterByType([MessageType.MEDIA]).messages.length}
+Sticker messages: ${chat.filterByType([MessageType.STICKER]).messages.length}
+Photo messages: ${chat.filterByType([MessageType.PHOTO]).messages.length}
+Video messages: ${chat.filterByType([MessageType.VIDEO]).messages.length}
+Voice note messages: ${chat.filterByType([MessageType.VOICE_NOTE]).messages.length}
+Video note messages: ${chat.filterByType([MessageType.VIDEO_NOTE]).messages.length}
+Poll messages: ${chat.filterByType([MessageType.POLL]).messages.length}
+Event messages: ${chat.filterByType([MessageType.EVENT]).messages.length}
+Deleted messages: ${chat.filterByType([MessageType.DELETED]).messages.length}
+Error messages: ${chat.filterByType([MessageType.ERROR]).messages.length}
+        `;
+
+        const chatData = new Map([
+            // ['Total messages', chat.messages.length],
+            ['Text messages', chat.filterByType([MessageType.TEXT]).messages.length],
+            ['System messages', chat.filterByType([MessageType.SYSTEM]).messages.length],
+            ['Single view image messages', chat.filterByType([MessageType.SINGLE_VIEW_IMAGE]).messages.length],
+            ['Single view voice messages', chat.filterByType([MessageType.SINGLE_VIEW_VOICE]).messages.length],
+            ['Media messages', chat.filterByType([MessageType.MEDIA]).messages.length],
+            ['Sticker messages', chat.filterByType([MessageType.STICKER]).messages.length],
+            ['Photo messages', chat.filterByType([MessageType.PHOTO]).messages.length],
+            ['Video messages', chat.filterByType([MessageType.VIDEO]).messages.length],
+            ['Voice note messages', chat.filterByType([MessageType.VOICE_NOTE]).messages.length],
+            ['Video note messages', chat.filterByType([MessageType.VIDEO_NOTE]).messages.length],
+            ['Poll messages', chat.filterByType([MessageType.POLL]).messages.length],
+            ['Event messages', chat.filterByType([MessageType.EVENT]).messages.length],
+            ['Deleted messages', chat.filterByType([MessageType.DELETED]).messages.length],
+            ['Error messages', chat.filterByType([MessageType.ERROR]).messages.length],
+        ]);
+        makePieChart(chatData, DOM("#chart"));
     } catch (error) {
         DOM("#error_card").textContent = error.message;
     }
